@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Smackerel: get smacked by a cat</title>
+<meta name="description" content="A full-contact service run by a cat who saw what you did. Get smacked, or send a smack to a friend.">
+<meta name="theme-color" content="#FF9EB5">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%23FF9EB5'/><g fill='%2316203A'><ellipse cx='16' cy='21' rx='7' ry='6'/><circle cx='7' cy='14' r='3'/><circle cx='13' cy='8.5' r='3'/><circle cx='19.500' cy='8.500' r='3'/><circle cx='25' cy='14' r='3'/></g></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chango&family=Familjen+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<main id="page">
+
+  <header class="hero" id="top">
+    <nav class="nav" aria-label="Main">
+      <a href="#tins">The tins</a>
+      <a href="#shelf">The shelf</a>
+      <a href="#send">Send one</a>
+      <button type="button" id="sound" aria-pressed="true">Sound on</button>
+    </nav>
+
+    <div class="ground" aria-hidden="true"></div>
+
+    <h1 class="title" aria-label="Smackerel">
+      <span class="row" aria-hidden="true"><i>S</i><i>M</i><i>A</i><i>C</i><i>K</i></span>
+      <span class="row" aria-hidden="true"><i>E</i><i>R</i><i>E</i><i>L</i></span>
+    </h1>
+
+    <div class="pitch">
+      <p>Fresh smacks, served daily by a cat who saw what you did.</p>
+      <div class="actions">
+        <button type="button" class="btn btn-red" data-serve="1" data-loose>Get smacked</button>
+        <a class="btn btn-line" href="#send" data-loose>Send one to a friend</a>
+      </div>
+      <p class="tally" id="tally" aria-live="polite">You haven’t been smacked yet. It shows.</p>
+    </div>
+
+    <div class="cat" id="cat">
+      <img class="cat-arm" src="assets/cat-arm.webp" width="736" height="1133" alt="">
+      <img class="cat-body" src="assets/cat-body.webp" width="736" height="1133" alt="A furious tabby kitten glaring into the camera with one paw raised, ready to smack you">
+    </div>
+  </header>
+
+  <section class="tins" id="tins">
+    <div class="intro">
+      <h2 data-loose>Pick your tin</h2>
+      <p>Four smacks, packed by paw. Open one and it’s yours. There are no refunds, because he doesn’t know what those are.</p>
+    </div>
+    <ul class="tin-list" id="tinList"></ul>
+  </section>
+
+  <section class="shelf" id="shelf">
+    <div class="intro">
+      <h2 data-loose>Your things look nice up there</h2>
+      <p>Point at something you love. He’ll take it from here.</p>
+    </div>
+    <div class="stage" id="stage">
+      <img class="reach" id="reach" src="assets/paw.webp" width="164" height="365" alt="">
+      <div class="top-board" aria-hidden="true"></div>
+      <div class="items" id="items"></div>
+      <div class="board" aria-hidden="true"></div>
+    </div>
+    <div class="shelf-foot">
+      <p id="shelfStatus" aria-live="polite">Five things on the shelf. For now.</p>
+      <button type="button" class="btn btn-line" id="restock" hidden>Put it all back</button>
+    </div>
+  </section>
+
+  <section class="send" id="send">
+    <div class="send-form">
+      <h2 data-loose>Send a smack</h2>
+      <p>Fill this in, share the link, and he’ll be waiting when they open it.</p>
+      <form id="form" autocomplete="off">
+        <label for="who">Who has it coming?</label>
+        <input id="who" name="who" type="text" maxlength="18" placeholder="Their name">
+        <label for="why">What did they do?</label>
+        <select id="why" name="why"></select>
+        <label for="tin">Which smack?</label>
+        <select id="tin" name="tin"></select>
+        <div class="actions">
+          <button type="submit" class="btn btn-ink">Copy the link</button>
+          <button type="button" class="btn btn-line" id="tryIt">Test it on yourself</button>
+        </div>
+        <p class="form-status" id="formStatus" role="status"></p>
+      </form>
+    </div>
+
+    <div class="notice" data-loose>
+      <p class="notice-top">Notice of smack</p>
+      <p class="notice-to" id="nTo">Dear you,</p>
+      <p class="notice-body">You <span id="nWhy"></span>. He saw. You are now owed one <b id="nTin"></b>.</p>
+      <svg class="stamp" viewBox="0 0 100 100" aria-hidden="true"><ellipse cx="50" cy="66" rx="24" ry="20"/><ellipse cx="18" cy="45" rx="9" ry="12" transform="rotate(-25 18 45)"/><ellipse cx="38" cy="24" rx="9.500" ry="13" transform="rotate(-8 38 24)"/><ellipse cx="62" cy="24" rx="9.500" ry="13" transform="rotate(8 62 24)"/><ellipse cx="82" cy="45" rx="9" ry="12" transform="rotate(25 82 45)"/></svg>
+      <img class="notice-cat" src="assets/cat.webp" width="736" height="1133" alt="" loading="lazy">
+    </div>
+  </section>
+
+  <footer class="foot">
+    <div class="foot-text">
+      <h2>He’s still looking at you</h2>
+      <a class="btn btn-pink" href="#top">Go back and apologise</a>
+    </div>
+    <img class="foot-cat" src="assets/cat.webp" width="736" height="1133" alt="The same kitten, peering over the bottom of the page" loading="lazy">
+  </footer>
+</main>
+
+<button type="button" class="tidy" id="tidy" hidden>Straighten the page</button>
+
+<div class="fx" id="fx" aria-hidden="true">
+  <div class="night" id="night"><span>4:00</span><div class="eyes"><b></b><b></b></div></div>
+  <img class="giant" id="giant" src="assets/paw.webp" width="164" height="365" alt="">
+  <div class="bang" id="bang">
+    <svg viewBox="0 0 400 400"><polygon id="star"/></svg>
+    <strong id="word">BAP</strong>
+  </div>
+</div>
+
+<dialog id="delivery">
+  <p class="notice-top">Notice of smack</p>
+  <h2 id="dTo"></h2>
+  <p id="dWhy"></p>
+  <button type="button" class="btn btn-red" id="accept">Accept your smack</button>
+  <img class="notice-cat" src="assets/cat.webp" width="736" height="1133" alt="">
+</dialog>
+
+<script src="script.js"></script>
+</body>
+</html>
