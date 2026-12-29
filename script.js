@@ -5,10 +5,10 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 
 /* ---------- content ---------- */
 const TINS = [
-  { name: 'The Warning Tap', short: 'Warning Tap', words: ['tap'], c: 'var(--yolk)', t: 'var(--ink)', copy: 'Barely touches you. You’ll think about it all day.', force: 0.4 },
-  { name: 'The Bap', short: 'Bap', words: ['BAP', 'THWAP', 'BONK'], c: 'var(--red)', t: '#fff', copy: 'The house classic. Claws in, eye contact held throughout.', force: 1 },
-  { name: 'The Triple', short: 'Triple', words: ['ONE', 'TWO', 'THREE'], c: 'var(--pink)', t: 'var(--ink)', copy: 'Three in a row, before you can say sorry. You weren’t going to anyway.', force: 0.9 },
-  { name: 'The 4 A.M.', short: '4 A.M.', words: ['WAKE UP'], c: '#24386b', t: '#fff', so: 0.6, copy: 'Served in total darkness, for no reason, while you sleep.', force: 1.3 },
+  { name: 'The Warning Tap', short: 'Warning Tap', words: ['tap'], c: 'var(--sun)', t: 'var(--ink)', copy: 'Barely touches you. You’ll think about it all day.', force: 0.4 },
+  { name: 'The Bap', short: 'Bap', words: ['BAP', 'THWAP', 'BONK'], c: 'var(--blue)', t: '#fff', copy: 'The house classic. Claws in, eye contact held throughout.', force: 1 },
+  { name: 'The Triple', short: 'Triple', words: ['ONE', 'TWO', 'THREE'], c: 'var(--sky)', t: 'var(--ink)', copy: 'Three in a row, before you can say sorry. You weren’t going to anyway.', force: 0.9 },
+  { name: 'The 4 A.M.', short: '4 A.M.', words: ['WAKE UP'], c: '#1A2F7A', t: '#fff', so: 0.6, copy: 'Served in total darkness, for no reason, while you sleep.', force: 1.3 },
 ];
 // The form offers the first three. The rest stay so links that were already sent keep working.
 const SAMPLES = 3;
@@ -224,13 +224,13 @@ TINS.forEach((t, i) => {
 });
 
 /* ---------- shelf ---------- */
-const S = 'stroke="#16203A" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"';
+const S = 'stroke="#0F1E57" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"';
 const ITEMS = [
-  { name: 'favourite mug', gone: 'Your favourite mug. It was a gift, wasn’t it?', svg: `<svg viewBox="0 0 120 110"><path d="M84 38h12a16 16 0 0 1 0 40H84" fill="none" ${S}/><path d="M12 18h74v74a14 14 0 0 1-14 14H26a14 14 0 0 1-14-14z" fill="#E5341D" ${S}/><path d="M49 78C22 60 32 44 42 44c5 0 7 4 7 7 0-3 3-7 8-7 10 0 18 16-8 34z" fill="#fff"/></svg>` },
+  { name: 'favourite mug', gone: 'Your favourite mug. It was a gift, wasn’t it?', svg: `<svg viewBox="0 0 120 110"><path d="M84 38h12a16 16 0 0 1 0 40H84" fill="none" ${S}/><path d="M12 18h74v74a14 14 0 0 1-14 14H26a14 14 0 0 1-14-14z" fill="#1B4DE4" ${S}/><path d="M49 78C22 60 32 44 42 44c5 0 7 4 7 7 0-3 3-7 8-7 10 0 18 16-8 34z" fill="#fff"/></svg>` },
   { name: 'full glass of water', gone: 'A full glass of water. Near the laptop. Lovely.', svg: `<svg viewBox="0 0 120 130"><path d="M24 8h72l-9 119H33z" fill="#fff" ${S}/><path d="M29 42q15-9 31 0t31 0l-6 82H35z" fill="#6FB4E8"/><path d="M24 8h72l-9 119H33z" fill="none" ${S}/></svg>` },
-  { name: 'house plant', gone: 'The plant. You’d only just got it to grow.', svg: `<svg viewBox="0 0 120 190"><path d="M60 122C58 80 40 60 14 52c0 34 18 56 46 70zM60 122c-4-50 6-84 22-112 18 36 12 80-22 112zM60 122c8-24 24-36 48-38-2 26-20 38-48 38z" fill="#3F8F5B" ${S}/><path d="M22 120h76l-9 67H31z" fill="#FF9EB5" ${S}/><path d="M16 110h88v20H16z" fill="#FF9EB5" ${S}/></svg>` },
-  { name: 'alarm clock', gone: 'The alarm clock. He does that job now.', svg: `<svg viewBox="0 0 120 130"><path d="M30 112l-10 15M90 112l10 15" ${S}/><path d="M14 40a20 20 0 0 1 32-22zM106 40a20 20 0 0 0-32-22z" fill="#FFC93C" ${S}/><circle cx="60" cy="70" r="48" fill="#FFC93C" ${S}/><circle cx="60" cy="70" r="33" fill="#fff" ${S}/><path d="M60 70V50M60 70l13 8" ${S}/></svg>` },
-  { name: 'grandma’s vase', gone: 'Grandma’s vase. He looked right at you.', svg: `<svg viewBox="0 0 120 180"><path d="M42 8h36l-6 40c36 18 44 40 38 70-5 26-16 44-24 59H34c-8-15-19-33-24-59-6-30 2-52 38-70z" fill="#fff" ${S}/><path d="M11 104q12-14 24 0t25 0 25 0 25 0M14 126q12-14 23 0t23 0 23 0 23 0" fill="none" stroke="#2458A6" stroke-width="7"/><path d="M36 8h48" ${S}/></svg>` },
+  { name: 'house plant', gone: 'The plant. You’d only just got it to grow.', svg: `<svg viewBox="0 0 120 190"><path d="M60 122C58 80 40 60 14 52c0 34 18 56 46 70zM60 122c-4-50 6-84 22-112 18 36 12 80-22 112zM60 122c8-24 24-36 48-38-2 26-20 38-48 38z" fill="#3F8F5B" ${S}/><path d="M22 120h76l-9 67H31z" fill="#FFD232" ${S}/><path d="M16 110h88v20H16z" fill="#FFD232" ${S}/></svg>` },
+  { name: 'alarm clock', gone: 'The alarm clock. He does that job now.', svg: `<svg viewBox="0 0 120 130"><path d="M30 112l-10 15M90 112l10 15" ${S}/><path d="M14 40a20 20 0 0 1 32-22zM106 40a20 20 0 0 0-32-22z" fill="#FFD232" ${S}/><circle cx="60" cy="70" r="48" fill="#FFD232" ${S}/><circle cx="60" cy="70" r="33" fill="#fff" ${S}/><path d="M60 70V50M60 70l13 8" ${S}/></svg>` },
+  { name: 'grandma’s vase', gone: 'Grandma’s vase. He looked right at you.', svg: `<svg viewBox="0 0 120 180"><path d="M42 8h36l-6 40c36 18 44 40 38 70-5 26-16 44-24 59H34c-8-15-19-33-24-59-6-30 2-52 38-70z" fill="#fff" ${S}/><path d="M11 104q12-14 24 0t25 0 25 0 25 0M14 126q12-14 23 0t23 0 23 0 23 0" fill="none" stroke="#1B4DE4" stroke-width="7"/><path d="M36 8h48" ${S}/></svg>` },
 ];
 let left = ITEMS.length, pushing = false;
 
