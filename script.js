@@ -10,6 +10,8 @@ const TINS = [
   { name: 'The Triple', short: 'Triple', words: ['ONE', 'TWO', 'THREE'], c: 'var(--pink)', t: 'var(--ink)', copy: 'Three in a row, before you can say sorry. You weren’t going to anyway.', force: 0.9 },
   { name: 'The 4 A.M.', short: '4 A.M.', words: ['WAKE UP'], c: '#24386b', t: '#fff', so: 0.6, copy: 'Served in total darkness, for no reason, while you sleep.', force: 1.3 },
 ];
+// The form offers the first three. The rest stay so links that were already sent keep working.
+const SAMPLES = 3;
 const CRIMES = [
   'said “just one more episode” and then watched four',
   'ate the last slice and said nothing',
@@ -292,18 +294,30 @@ $('restock').addEventListener('click', () => {
 });
 
 /* ---------- send one ---------- */
-CRIMES.forEach((c, i) => $('why').add(new Option(`They ${c}`, i)));
+CRIMES.slice(0, SAMPLES).forEach((c, i) => {
+  const l = document.createElement('label');
+  l.className = 'pick';
+  l.innerHTML = `<input type="radio" name="why" value="${i}"${i ? '' : ' checked'}><span></span>`;
+  l.querySelector('span').textContent = `They ${c}`;
+  $('ownPick').closest('label').before(l);
+});
 TINS.forEach((t, i) => $('tin').add(new Option(t.name, i)));
 $('tin').value = 1;
 
 const clean = (s) => (s || '').trim().slice(0, 18);
+// "They forgot my birthday." becomes "forgot my birthday", so it reads properly after "You"
+const cleanWhy = (s) => (s || '').replace(/\s+/g, ' ').trim().slice(0, 80).replace(/^(they|you|he|she)\s+/i, '').replace(/[\s.!,]+$/, '');
+const picked = () => $('form').elements.why.value;
 function fillNotice() {
+  const own = picked() === 'own';
+  $('ownBox').hidden = !own;
   $('nTo').textContent = `Dear ${clean($('who').value) || 'you'},`;
-  $('nWhy').textContent = CRIMES[$('why').value];
+  $('nWhy').textContent = own ? cleanWhy($('own').value) || 'know what you did' : CRIMES[picked()];
   $('nTin').textContent = TINS[$('tin').value].short;
   $('formStatus').textContent = '';
 }
 $('form').addEventListener('input', fillNotice);
+$('ownPick').addEventListener('click', () => $('own').focus());
 fillNotice();
 
 $('tryIt').addEventListener('click', () => serve(+$('tin').value));
@@ -311,8 +325,10 @@ $('form').addEventListener('submit', async (e) => {
   e.preventDefault();
   const name = clean($('who').value);
   if (!name) { $('formStatus').textContent = 'He needs a name first.'; $('who').focus(); return; }
-  // kept after the #, so the name never reaches a server
-  const link = `${location.href.split('#')[0]}#${new URLSearchParams({ to: name, why: $('why').value, tin: $('tin').value })}`;
+  const own = picked() === 'own', said = cleanWhy($('own').value);
+  if (own && !said) { $('formStatus').textContent = 'Tell him what they did first.'; $('own').focus(); return; }
+  // kept after the #, so nothing typed here ever reaches a server
+  const link = `${location.href.split('#')[0]}#${new URLSearchParams({ to: name, ...(own ? { said } : { why: picked() }), tin: $('tin').value })}`;
   try {
     await navigator.clipboard.writeText(link);
     $('formStatus').textContent = `Link copied. Send it to ${name} and act normal.`;
@@ -325,7 +341,7 @@ $('form').addEventListener('submit', async (e) => {
 function checkDelivery() {
   const p = new URLSearchParams(location.hash.slice(1)), to = clean(p.get('to'));
   if (!to) return;
-  const why = CRIMES[p.get('why')] || CRIMES[0], tin = TINS[p.get('tin')] ? +p.get('tin') : 1;
+  const why = cleanWhy(p.get('said')) || CRIMES[p.get('why')] || CRIMES[0], tin = TINS[p.get('tin')] ? +p.get('tin') : 1;
   $('dTo').textContent = `${to}, you know what you did`;
   $('dWhy').textContent = `You ${why}. Someone told the cat. You are owed one ${TINS[tin].short}.`;
   $('accept').onclick = () => $('delivery').close();

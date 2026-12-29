@@ -1,4 +1,4 @@
-# Smackerel
+# Smacking Cat
 
 Fresh smacks, served daily by a cat who saw what you did.
 

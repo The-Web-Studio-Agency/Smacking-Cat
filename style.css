@@ -37,8 +37,9 @@ button{cursor:pointer}
 .nav a:hover,.nav button:hover{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:6px}
 .ground{position:absolute;inset:auto 0 0;height:calc(var(--cat-w)*.44);background:var(--sea);border-top:5px solid var(--ink)}
 .ground::after{content:"";position:absolute;inset:0;background:var(--stripes);opacity:.28}
-.title{position:relative;z-index:2;font-size:min(25svh,calc((100vw - var(--pad) - var(--cat-w)*.93)/4.66));line-height:.86;letter-spacing:-.035em;margin-top:1svh}
+.title{position:relative;z-index:2;font-size:min(14.5svh,calc((100vw - var(--pad) - var(--cat-w)*.93)/7.05));line-height:.86;letter-spacing:-.035em;margin-top:1svh}
 .row{display:block;white-space:nowrap}
+.row-big{font-size:1.95em;margin-top:.03em}
 .title i{display:inline-block;font-style:normal;will-change:transform}
 .pitch{position:relative;z-index:5;max-width:33rem;margin-top:clamp(16px,3svh,34px)}
 .pitch p:first-child{font-size:clamp(1.2rem,1.7vw,1.5rem);line-height:1.35;font-weight:700;margin-bottom:18px;text-wrap:balance}
@@ -99,15 +100,24 @@ section{padding:clamp(72px,10vw,150px) var(--pad)}
 .send{background:var(--yolk);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(40px,7vw,120px);align-items:center}
 form{margin-top:30px;max-width:30rem}
 label{display:block;font-weight:700;margin:18px 0 6px}
-input,select{width:100%;min-height:54px;padding:10px 18px;background-color:#fff;border:3px solid var(--ink);border-radius:16px;font-weight:500;appearance:none}
+input[type=text],select{width:100%;min-height:54px;padding:10px 18px;background-color:#fff;border:3px solid var(--ink);border-radius:16px;font-weight:500;appearance:none}
 input::placeholder{color:#5b6379;opacity:1}
 select{padding-right:48px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 12'%3E%3Cpath d='M2 2l8 8 8-8' fill='none' stroke='%2316203A' stroke-width='3.500'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 18px center;background-size:16px;text-overflow:ellipsis}
+fieldset{border:0;padding:0;margin:18px 0 0;min-width:0}
+legend{font-weight:700;padding:0;margin-bottom:6px}
+.pick{display:flex;gap:12px;align-items:flex-start;margin:0 0 8px;padding:11px 16px;background:#fff;border:3px solid var(--ink);border-radius:16px;font-weight:500;line-height:1.35;cursor:pointer}
+.pick input{flex:none;width:22px;height:22px;margin:1px 0 0;accent-color:var(--red);cursor:pointer}
+.pick:has(:checked){background:var(--ink);color:#fff}
+.pick:has(:focus-visible){outline:4px solid var(--ink);outline-offset:3px}
+.pick input:focus-visible{outline:none}
+.own label{margin-top:12px}
 form .actions{margin-top:26px}
 .form-status{min-height:1.5em;margin-top:14px;font-weight:700;overflow-wrap:anywhere}
 .notice,dialog{position:relative;background:#fff;color:var(--ink);border:5px solid var(--ink);border-radius:36px;overflow:hidden}
 .notice{rotate:2.500deg;min-height:560px;padding:clamp(24px,3vw,44px)}
 .notice-top{font-weight:700;color:var(--red)}
 .notice-to{font:400 clamp(1.8rem,3.2vw,3rem)/1.05 var(--display);margin:12px 0 14px;overflow-wrap:anywhere}
+.notice-body,#dWhy{overflow-wrap:anywhere}
 .notice-body{font-size:clamp(1.15rem,1.6vw,1.4rem);line-height:1.4;max-width:25rem}
 .notice-cat{position:absolute;right:0;top:46%;width:62%;height:auto}
 .stamp{position:absolute;left:8%;bottom:8%;width:20%;fill:var(--red);rotate:-14deg}
@@ -116,6 +126,9 @@ form .actions{margin-top:26px}
 .foot{position:relative;background:var(--ink);color:#fff;min-height:min(46vw,620px);padding:clamp(72px,9vw,130px) var(--pad);overflow:hidden}
 .foot-text{position:relative;z-index:1;max-width:52%}
 .foot h2{font-size:clamp(2.2rem,5.4vw,5.2rem);margin-bottom:32px}
+.credit{margin-top:36px;max-width:36rem}
+.credit a{color:var(--pink);font-weight:700;text-underline-offset:4px;text-decoration-thickness:2px}
+.credit a:hover{color:var(--yolk)}
 .foot-cat{position:absolute;right:0;top:16%;width:min(44vw,640px);height:auto}
 
 /* ---------- effects ---------- */
@@ -148,7 +161,8 @@ dialog .notice-cat{top:auto;bottom:-150px;width:min(80%,330px)}
   .tidy{top:auto;right:50%;bottom:16px;translate:50% 0}
   .stage{height:calc(var(--sh) + 90px)}
   .nav{justify-content:space-between;gap:10px;font-size:1rem;padding:12px 0}
-  .title{font-size:18.8vw;margin-top:8px}
+  .title{font-size:12.5vw;margin-top:8px}
+  .row-big{font-size:2.5em}
   .tally{min-height:3em}
   .tin-list{grid-template-columns:1fr;max-width:340px}
   .lid-front h3{font-size:2.5rem}
